@@ -1,0 +1,31 @@
+services:
+  blue:
+    build:
+      context: .
+      args:
+        APP_FOLDER: blue
+    image: blue-app:v1
+    container_name: blue-container
+    ports:
+     - "8082:80"
+
+  green:
+    build:
+      context: .
+      args:
+        APP_FOLDER: green
+    image: green-app:v2
+    container_name: green-container
+    ports:
+     - "8083:80"     
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx-proxy
+    ports:
+    - "8081:80"
+    volumes:
+     - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+     - blue
+     - green          
