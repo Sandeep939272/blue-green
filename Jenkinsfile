@@ -23,6 +23,8 @@ pipeline {
         stage('Verify Deployment') {
             steps {
                 bat '"C:/Users/SANDEEP/AppData/Local/Programs/DockerDesktop/resources/bin/docker-compose.exe" ps'
+                bat 'docker exec nginx-proxy nginx -t'
+                bat 'docker exec nginx-proxy nginx -s reload'
             }
         }
     }
