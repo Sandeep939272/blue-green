@@ -16,13 +16,13 @@ pipeline {
 
         stage('Deploy Blue and Green') {
             steps {
-                bat 'docker compose up -d'
+                bat '"C:/Users/SANDEEP/AppData/Local/Programs/DockerDesktop/resources/bin/docker-compose.exe" up -d --build'
             }
         }
 
         stage('Verify Deployment') {
             steps {
-                bat 'docker compose ps'
+                bat '"C:/Users/SANDEEP/AppData/Local/Programs/DockerDesktop/resources/bin/docker-compose.exe" ps'
             }
         }
     }
