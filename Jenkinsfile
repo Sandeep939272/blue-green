@@ -10,7 +10,7 @@ pipeline {
 
         stage('Build Blue and Green Images') {
             steps {
-                bat 'docker compose build blue green'
+                bat '"C:/Users/SANDEEP/AppData/Local/Programs/DockerDesktop/resources/bin/docker-compose.exe" up -d --build'
             }
         }
 
